@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>面试助手 Agent</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>面试助手 Agent</h1>
+        <p>对话式岗位可行性分析</p>
+      </div>
+      <button type="button" id="toggle_panel" class="ghost-btn">资料面板</button>
+    </header>
+
+    <div class="main">
+      <!-- 左栏：资料面板 -->
+      <aside id="panel" class="panel">
+        <h2>我的资料</h2>
+        <p class="hint">提前填好，分析时自动使用；也可以直接在对话里补充。</p>
+
+        <div class="field">
+          <label for="company">公司名称 <span class="req">*</span></label>
+          <input id="company" placeholder="例如：字节跳动" />
+        </div>
+        <div class="field">
+          <label for="position">职位名称</label>
+          <input id="position" placeholder="例如：Go 后端开发（可留空）" />
+        </div>
+        <div class="field">
+          <label for="expected_salary">期望薪资</label>
+          <select id="expected_salary">
+            <option value="">请选择（可选）</option>
+            <option value="10k以下">10k以下</option>
+            <option value="10-15k">10-15k</option>
+            <option value="15-20k">15-20k</option>
+            <option value="20-25k">20-25k</option>
+            <option value="25-30k">25-30k</option>
+            <option value="30-40k">30-40k</option>
+            <option value="40-50k">40-50k</option>
+            <option value="50k以上">50k以上</option>
+            <option value="custom">自定义</option>
+          </select>
+          <input id="expected_salary_custom" class="hidden" placeholder="自定义期望薪资，如 35-45k·16薪" />
+        </div>
+        <div class="field">
+          <label for="home_address">居住地址</label>
+          <div class="autocomplete">
+            <input id="home_address" placeholder="输入关键词搜索（用于通勤计算）" autocomplete="off" />
+            <ul id="home_suggest" class="suggest hidden"></ul>
+          </div>
+        </div>
+        <div class="field">
+          <label for="company_address">公司地址/城市</label>
+          <div class="autocomplete">
+            <input id="company_address" placeholder="输入关键词搜索（留空则用公司名）" autocomplete="off" />
+            <ul id="company_suggest" class="suggest hidden"></ul>
+          </div>
+        </div>
+        <div class="field">
+          <label for="jd">职位 JD <span class="req">*</span></label>
+          <div class="upload-row">
+            <input type="file" id="jd_file" accept=".pdf,.docx,.txt,.md,.png,.jpg,.jpeg,.bmp,.webp" class="hidden" />
+            <button type="button" id="jd_upload_btn" class="upload-btn">上传文件/截图</button>
+            <span id="jd_file_name" class="file-name"></span>
+          </div>
+          <textarea id="jd" rows="6" placeholder="粘贴职位描述…"></textarea>
+        </div>
+        <div class="field">
+          <label for="resume">我的简历 <span class="req">*</span></label>
+          <div class="upload-row">
+            <input type="file" id="resume_file" accept=".pdf,.docx,.txt,.md,.png,.jpg,.jpeg,.bmp,.webp" class="hidden" />
+            <button type="button" id="resume_upload_btn" class="upload-btn">上传文件/截图</button>
+            <span id="resume_file_name" class="file-name"></span>
+          </div>
+          <textarea id="resume" rows="6" placeholder="粘贴简历内容…"></textarea>
+        </div>
+      </aside>
+
+      <!-- 右栏：聊天区 -->
+      <section class="chat">
+        <div id="chat_log" class="chat-log">
+          <div class="msg agent">
+            <div class="avatar">AI</div>
+            <div class="content">
+              <div class="bubble">你好，我是面试助手 Agent。在左侧填好资料，或直接告诉我你想分析的公司和岗位，我会分步执行并生成可行性报告。</div>
+            </div>
+          </div>
+        </div>
+        <div class="input-area">
+          <textarea id="chat_input" rows="2" placeholder="例如：帮我分析字节跳动的 Go 后端岗位"></textarea>
+          <button type="button" id="send" class="send-btn">发送</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

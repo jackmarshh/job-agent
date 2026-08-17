@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+openai
+httpx
+python-dotenv
+python-multipart
+pypdf
+python-docx
+rapidocr_onnxruntime
